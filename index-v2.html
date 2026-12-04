@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Grill House - ذا جريل هاوس | بورسعيد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #141414;
+      --card: #1f1f1f;
+      --card-2: #262626;
+      --accent: #d97706;
+      --accent-hover: #f59e0b;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --border: #2f2f2f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 76px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(20, 20, 20, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, #d97706, #92400e);
+      color: #fff;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+    }
+
+    .nav-links {
+      display: none;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-hover);
+    }
+
+    .cart-btn {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .cart-count {
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.78rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    .hero {
+      padding: 56px 0 44px;
+      background: radial-gradient(circle at top, rgba(217, 119, 6, 0.18), transparent 65%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.75rem, 4vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 span {
+      color: var(--accent-hover);
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 680px;
+      font-size: 1.05rem;
+      margin-bottom: 24px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.98rem;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.98rem;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 640px;
+    }
+
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .stat-box strong {
+      display: block;
+      color: var(--accent-hover);
+      font-size: 1.15rem;
+    }
+
+    .stat-box span {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    section {
+      padding: 48px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    /* Classic Menu Styles */
+    .classic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 20px;
+    }
+
+    .classic-cat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .classic-cat-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--accent-hover);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .classic-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .classic-item {
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 10px;
+    }
+
+    .classic-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .classic-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .classic-item-name {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--text);
+    }
+
+    .classic-dots {
+      flex: 1;
+      border-bottom: 1px dotted #4b5563;
+      margin: 0 4px;
+    }
+
+    .classic-item-price {
+      font-weight: 800;
+      color: var(--accent-hover);
+      white-space: nowrap;
+      font-size: 0.95rem;
+    }
+
+    .classic-item-desc {
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* Interactive Menu Styles */
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 16px;
+    }
+
+    .menu-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .menu-cat {
+      font-size: 0.78rem;
+      color: var(--accent-hover);
+      font-weight: 700;
+    }
+
+    .menu-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 4px 0;
+    }
+
+    .menu-desc {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .menu-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .price {
+      font-weight: 800;
+      color: var(--accent-hover);
+      font-size: 1rem;
+    }
+
+    .add-btn {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--accent);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .add-btn:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .note {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .form-card, .info-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .cart-summary {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+    }
+
+    .cart-item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--border);
+      gap: 8px;
+    }
+
+    .cart-item-row:last-child {
+      border-bottom: none;
+    }
+
+    .mini-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 6px;
+      padding: 2px 8px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .info-item {
+      margin-bottom: 16px;
+    }
+
+    .info-item strong {
+      display: block;
+      color: var(--accent-hover);
+      margin-bottom: 4px;
+    }
+
+    footer {
+      padding: 28px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: rgba(20, 20, 20, 0.96);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 8px 4px;
+    }
+
+    .bottom-nav a {
+      color: var(--muted);
+      text-decoration: none;
+      text-align: center;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 2px;
+    }
+
+    .bottom-nav a:hover {
+      color: var(--accent-hover);
+    }
+
+    @media (min-width: 768px) {
+      .nav-links {
+        display: flex;
+      }
+      .bottom-nav {
+        display: none;
+      }
+      body {
+        padding-bottom: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="#top" class="brand">
+        <span class="brand-badge">GH</span>
+        <span>The Grill House</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#top">الرئيسية</a>
+        <a href="#classic-menu">المنيو العادي</a>
+        <a href="#menu">المنيو التفاعلي</a>
+        <a href="#booking">الحجز والطلب</a>
+        <a href="#contact">العنوان والتواصل</a>
+      </nav>
+      <a href="#booking" class="cart-btn">
+        <span>السلة</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </a>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="container">
+      <h1>أصل المشويات على الفحم والبرجر والستيك في <span>بورسعيد</span></h1>
+      <p>لحوم طازجة يومياً، تتبيلة خاصة، وأجواء مميزة على طرح البحر. استعرض المنيو الكامل أو اطلب مباشرة عبر واتساب.</p>
+      <div class="btn-group">
+        <a href="#booking" class="btn-primary">احجز طاولتك الآن</a>
+        <a href="#classic-menu" class="btn-secondary">المنيو العادي</a>
+        <a href="#menu" class="btn-secondary">المنيو التفاعلي</a>
+      </div>
+      <div class="stats">
+        <div class="stat-box">
+          <strong>32 صنفاً</strong>
+          <span>مشويات، برجر وستيك</span>
+        </div>
+        <div class="stat-box">
+          <strong>7 ص - 12 م</strong>
+          <span>يومياً في بورسعيد</span>
+        </div>
+        <div class="stat-box">
+          <strong>واتساب فوري</strong>
+          <span>حجز وطلب مباشر</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Classic Menu Section -->
+  <section id="classic-menu">
+    <div class="container">
+      <h2 class="section-title">المنيو الكلاسيكي (قائمة الطعام والأسعار)</h2>
+      <p class="section-sub">قائمة الأصناف الكاملة مرتبة حسب الأقسام لسهولة القراءة والاختيار</p>
+
+      <div class="classic-grid" id="classicMenuGrid"></div>
+      <p class="note">ملاحظة: الأصناف والأسعار قابلة للتحديث — يرجى التأكيد عند الحجز أو الطلب.</p>
+    </div>
+  </section>
+
+  <!-- Interactive Menu Section -->
+  <section id="menu">
+    <div class="container">
+      <h2 class="section-title">المنيو التفاعلي والطلب السريع</h2>
+      <p class="section-sub">ابحث عن صنف أو صفِّ حسب القسم وأضف اختياراتك إلى سلة الطلبات</p>
+
+      <div class="controls">
+        <input type="search" id="searchInput" class="search-input" placeholder="ابحث عن صنف مثل: كفتة، برجر، ستيك، ميكس جريل..." />
+        <div class="tabs" id="categoryTabs"></div>
+      </div>
+
+      <div class="menu-grid" id="menuGrid"></div>
+    </div>
+  </section>
+
+  <section id="booking">
+    <div class="container">
+      <h2 class="section-title">احجز طاولتك أو اطلب الآن</h2>
+      <p class="section-sub">املأ البيانات وسيتم تجهيز رسالتك مباشرة إلى واتساب المطعم</p>
+
+      <div class="grid-2">
+        <form class="form-card" id="bookingForm">
+          <div class="cart-summary">
+            <strong>الأصناف المختارة في السلة:</strong>
+            <div id="cartItemsList" style="margin-top:8px;">السلة فارغة حالياً — يمكنك إضافة أصناف من المنيو التفاعلي أو كتابة طلبك في الملاحظات.</div>
+            <div id="cartTotalRow" style="margin-top:8px; font-weight:800; color:var(--accent-hover);"></div>
+          </div>
+
+          <div class="field">
+            <label for="orderType">نوع الطلب</label>
+            <select id="orderType" required>
+              <option value="حجز طاولة في المطعم">حجز طاولة في المطعم</option>
+              <option value="طلب تيك أواي">طلب تيك أواي</option>
+              <option value="طلب دليفري">طلب دليفري</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="customerName">الاسم بالكامل</label>
+            <input type="text" id="customerName" placeholder="اكتب اسمك هنا" required />
+          </div>
+
+          <div class="field">
+            <label for="customerPhone">رقم الموبايل</label>
+            <input type="tel" id="customerPhone" placeholder="01xxxxxxxxx" required />
+          </div>
+
+          <div class="grid-2" style="gap:10px;">
+            <div class="field">
+              <label for="bookingDate">التاريخ</label>
+              <input type="date" id="bookingDate" required />
+            </div>
+            <div class="field">
+              <label for="bookingTime">الوقت</label>
+              <input type="time" id="bookingTime" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="guestsCount">عدد الأفراد</label>
+            <input type="number" id="guestsCount" min="1" max="50" value="2" required />
+          </div>
+
+          <div class="field">
+            <label for="notes">ملاحظات إضافية أو تفاصيل الطلب</label>
+            <textarea id="notes" rows="3" placeholder="درجة التسوية، العنوان، أو أي ملاحظات إضافية..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary" style="width:100%;">إرسال عبر واتساب الآن</button>
+        </form>
+
+        <div class="info-card" id="contact">
+          <h3 style="font-size:1.25rem; margin-bottom:14px;">العنوان والتواصل</h3>
+
+          <div class="info-item">
+            <strong>العنوان</strong>
+            <span>شارع الشهيد عاطف السادات، طرح البحر، حي المناخ، بورسعيد</span>
+          </div>
+
+          <div class="info-item">
+            <strong>مواعيد العمل</strong>
+            <span>يومياً من 7:00 صباحاً حتى 12:00 منتصف الليل</span>
+          </div>
+
+          <div class="info-item">
+            <strong>رقم الهاتف وواتساب</strong>
+            <span id="displayPhoneText">01159556555</span>
+          </div>
+
+          <div class="btn-group" style="margin-top:20px;">
+            <a href="https://www.google.com/maps/search/?api=1&query=The+Grill+House+Port+Said" target="_blank" rel="noopener noreferrer" class="btn-secondary">افتح الموقع على خرائط جوجل</a>
+            <a id="callLink" href="tel:01159556555" class="btn-secondary">اتصل بنا مباشرة</a>
+            <a id="directWaLink" href="https://wa.me/201159556555" target="_blank" rel="noopener noreferrer" class="btn-primary">تواصل واتساب</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 The Grill House - بورسعيد. جميع الحقوق محفوظة.</p>
+    </div>
+  </footer>
+
+  <nav class="bottom-nav">
+    <a href="#top">الرئيسية</a>
+    <a href="#classic-menu">المنيو العادي</a>
+    <a href="#menu">التفاعلي</a>
+    <a href="#booking">الحجز</a>
+    <a href="#contact">تواصل</a>
+  </nav>
+
+  <script>
+    const RESTAURANT_PHONE = "201159556555";
+    const DISPLAY_PHONE = "01159556555";
+
+    const menuItems = [
+      { id: 1, cat: "مشويات على الفحم", name: "كفتة لحم بلدي مشوية على الفحم", desc: "متبلة بخلطة شرقية مميزة وتقدم مع طحينة وعيش بلدي ساخن", price: 220 },
+      { id: 2, cat: "مشويات على الفحم", name: "كباب لحم مشوي على الفحم", desc: "قطع لحم بقري متبلة مشوية على الفحم", price: 260 },
+      { id: 3, cat: "مشويات على الفحم", name: "ريش ضاني مشوية على الفحم", desc: "ريش ضاني طازجة متبلة ومشوية على الفحم مع صوص خاص", price: 340 },
+      { id: 4, cat: "مشويات على الفحم", name: "نصف فرخة مسحبة على الفحم", desc: "متبلة بالأعشاب والليمون ومشوية على الفحم مع بطاطس وثومية", price: 195 },
+      { id: 5, cat: "مشويات على الفحم", name: "فرخة كاملة مشوية على الفحم", desc: "تقدم مع أرز بسمتي أو بطاطس وطحينة وثومية ومخلل", price: 370 },
+      { id: 6, cat: "مشويات على الفحم", name: "شيش طاووق مشوي على الفحم", desc: "أسياخ دجاج متبلة مع فلفل ألوان وبصل مشوي", price: 185 },
+      { id: 7, cat: "مشويات على الفحم", name: "طرب مشوي على الفحم", desc: "لفائف لحم متبلة ومشوية على الفحم", price: 245 },
+      { id: 8, cat: "مشويات على الفحم", name: "حمام مشوي أو محشي فريك", desc: "يقدم مع شوربة أو أرز وصوص", price: 165 },
+
+      { id: 9, cat: "برجر", name: "ذا جريل هاوس سيجنتشر برجر", desc: "قطعة لحم بقري 200 جم مشوية على اللهب، جبنة شيدر سايحة، بصل مكرمل، وصوص مدخن", price: 175 },
+      { id: 10, cat: "برجر", name: "دبل بيف برجر", desc: "طبقتان من اللحم البقري المشوي مع شريحتين جبنة شيدر وصوص مميز", price: 225 },
+      { id: 11, cat: "برجر", name: "سموكي باربيكيو برجر", desc: "لحم بقري مشوي، بيكون بقري، حلقات بصل مقرمشة، وصوص باربيكيو", price: 185 },
+      { id: 12, cat: "برجر", name: "مشروم سويس برجر", desc: "لحم بقري مشوي مع صوص مشروم كريمي وجبنة سويسرية", price: 190 },
+      { id: 13, cat: "برجر", name: "كرانشي تشيكن برجر", desc: "صدر دجاج مقرمش مع صوص رانش وخس وجبنة شيدر", price: 155 },
+      { id: 14, cat: "برجر", name: "جريلد تشيكن برجر", desc: "صدر دجاج متبل ومشوي على الجريل مع صوص خفيف وخضار طازجة", price: 150 },
+
+      { id: 15, cat: "ستيك", name: "ريب آي ستيك (Ribeye Steak)", desc: "قطعة ستيك بقري فاخرة مشوية حسب درجة التسوية مع صوص المشروم وخضار سوتيه", price: 440 },
+      { id: 16, cat: "ستيك", name: "فيليه مينيون ستيك", desc: "شريحة فيليه طرية مع صوص الفلفل الأسود وبطاطس مهروسة", price: 460 },
+      { id: 17, cat: "ستيك", name: "تشيكن ستيك بالصوص الكريمي", desc: "صدور دجاج مشوية على الجريل مع صوص أعشاب أو مشروم وأرز بسمتي", price: 210 },
+
+      { id: 18, cat: "وجبات عائلية", name: "ميكس جريل ذا جريل هاوس (عائلي)", desc: "تشكيلة كفتة، شيش طاووق، كباب، وريش ضاني مشوية على الفحم مع أرز بسمتي وسلطات", price: 580 },
+      { id: 19, cat: "وجبات عائلية", name: "صينية مشويات للمة العيلة", desc: "تشكيلة واسعة من المشويات مع أرز بسمتي، بطاطس محمرة، طحينة، وسلطات", price: 890 },
+      { id: 20, cat: "وجبات عائلية", name: "بوكس البرجر العائلي (4 ساندويتشات)", desc: "4 برجر متنوع مع بطاطس كبيرة وصوصات", price: 620 },
+
+      { id: 21, cat: "مقبلات", name: "بطاطس محمرة مقرمشة", desc: "تقدم مع كاتشب ومايونيز", price: 50 },
+      { id: 22, cat: "مقبلات", name: "بطاطس ودجز بالجبنة والهالبينو", desc: "بطاطس ودجز مقرمشة مع صوص جبنة وهالبينو", price: 75 },
+      { id: 23, cat: "مقبلات", name: "تشكيلة سلطات شرقية (طحينة - بابا غنوج - سلطة خضراء)", desc: "سلطات طازجة تقدم يومياً", price: 55 },
+      { id: 24, cat: "مقبلات", name: "أصابع موتزاريلا مقرمشة", desc: "تقدم مع صوص مارينارا أو رانش", price: 85 },
+      { id: 25, cat: "مقبلات", name: "حلقات بصل مقرمشة", desc: "حلقات بصل ذهبية مقرمشة", price: 65 },
+      { id: 26, cat: "مقبلات", name: "أرز بسمتي بالخلطة", desc: "أرز بسمتي متبل ومفلفل", price: 60 },
+
+      { id: 27, cat: "مشروبات وحلويات", name: "عصير مانجو / فراولة / جوافة فريش", desc: "عصائر طبيعية طازجة", price: 50 },
+      { id: 28, cat: "مشروبات وحلويات", name: "موهيتو ليمون ونعناع", desc: "مشروب منعش بالليمون والنعناع الطازج", price: 55 },
+      { id: 29, cat: "مشروبات وحلويات", name: "ميلك شيك فانيليا / شوكولاتة / أوريو", desc: "ميلك شيك كريمي بارد", price: 75 },
+      { id: 30, cat: "مشروبات وحلويات", name: "مشروبات غازية / مياه معدنية", desc: "مشروبات باردة متنوعة", price: 25 },
+      { id: 31, cat: "مشروبات وحلويات", name: "أم علي بالمكسرات", desc: "أم علي ساخنة بالمكسرات والكريمة", price: 65 },
+      { id: 32, cat: "مشروبات وحلويات", name: "تشيز كيك / مولتن كيك", desc: "حلويات شرقية وغربية مميزة", price: 85 }
+    ];
+
+    const categories = ["الكل", "مشويات على الفحم", "برجر", "ستيك", "وجبات عائلية", "مقبلات", "مشروبات وحلويات"];
+    let activeCategory = "الكل";
+    let cart = [];
+
+    document.getElementById("displayPhoneText").textContent = DISPLAY_PHONE;
+    document.getElementById("callLink").href = `tel:${DISPLAY_PHONE}`;
+    document.getElementById("directWaLink").href = `https://wa.me/${RESTAURANT_PHONE}`;
+
+    function renderClassicMenu() {
+      const container = document.getElementById("classicMenuGrid");
+      const catsOnly = categories.filter(c => c !== "الكل");
+      container.innerHTML = catsOnly.map(cat => {
+        const items = menuItems.filter(i => i.cat === cat);
+        return `
+          <div class="classic-cat-card">
+            <div class="classic-cat-title">
+              <span>${cat}</span>
+              <span style="font-size:0.8rem; color:var(--muted);">${items.length} أصناف</span>
+            </div>
+            <ul class="classic-list">
+              ${items.map(item => `
+                <li class="classic-item">
+                  <div class="classic-item-top">
+                    <span class="classic-item-name">${item.name}</span>
+                    <span class="classic-dots"></span>
+                    <span class="classic-item-price">${item.price} ج</span>
+                  </div>
+                  <p class="classic-item-desc">${item.desc}</p>
+                </li>
+              `).join("")}
+            </ul>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderTabs() {
+      const tabsEl = document.getElementById("categoryTabs");
+      tabsEl.innerHTML = categories.map(cat => `
+        <button type="button" class="tab-btn ${cat === activeCategory ? "active" : ""}" onclick="selectCategory('${cat}')">${cat}</button>
+      `).join("");
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      renderTabs();
+      renderMenu();
+    }
+
+    function renderMenu() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const grid = document.getElementById("menuGrid");
+      const filtered = menuItems.filter(item => {
+        const matchesCat = activeCategory === "الكل" || item.cat === activeCategory;
+        const matchesSearch = !q || item.name.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q) || item.cat.toLowerCase().includes(q);
+        return matchesCat && matchesSearch;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<p style="color:var(--muted);">لا توجد أصناف مطابقة للبحث.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <article class="menu-card">
+          <div>
+            <div class="menu-cat">${item.cat}</div>
+            <h3 class="menu-name">${item.name}</h3>
+            <p class="menu-desc">${item.desc}</p>
+          </div>
+          <div class="menu-footer">
+            <span class="price">${item.price} جنيه</span>
+            <button type="button" class="add-btn" onclick="addToCart(${item.id})">+ أضف للطلب</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function addToCart(id) {
+      const item = menuItems.find(m => m.id === id);
+      if (!item) return;
+      const existing = cart.find(c => c.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...item, qty: 1 });
+      }
+      renderCart();
+    }
+
+    function changeQty(id, delta) {
+      const idx = cart.findIndex(c => c.id === id);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      renderCart();
+    }
+
+    function renderCart() {
+      const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
+      const totalPrice = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+      document.getElementById("cartCount").textContent = totalItems;
+
+      const listEl = document.getElementById("cartItemsList");
+      const totalEl = document.getElementById("cartTotalRow");
+
+      if (!cart.length) {
+        listEl.innerHTML = "السلة فارغة حالياً — يمكنك إضافة أصناف من المنيو التفاعلي أو كتابة طلبك في الملاحظات.";
+        totalEl.textContent = "";
+        return;
+      }
+
+      listEl.innerHTML = cart.map(item => `
+        <div class="cart-item-row">
+          <span>${item.name} (${item.qty} × ${item.price} ج)</span>
+          <div>
+            <button type="button" class="mini-btn" onclick="changeQty(${item.id}, 1)">+</button>
+            <button type="button" class="mini-btn" onclick="changeQty(${item.id}, -1)">-</button>
+          </div>
+        </div>
+      `).join("");
+
+      totalEl.textContent = `الإجمالي التقديري: ${totalPrice} جنيه`;
+    }
+
+    document.getElementById("searchInput").addEventListener("input", renderMenu);
+
+    document.getElementById("bookingForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const orderType = document.getElementById("orderType").value;
+      const name = document.getElementById("customerName").value.trim();
+      const phone = document.getElementById("customerPhone").value.trim();
+      const date = document.getElementById("bookingDate").value;
+      const time = document.getElementById("bookingTime").value;
+      const guests = document.getElementById("guestsCount").value;
+      const notes = document.getElementById("notes").value.trim();
+
+      const itemsText = cart.length
+        ? cart.map(i => `- ${i.name} (الكمية: ${i.qty}) - ${i.price * i.qty} جنيه`).join("\n")
+        : "لم يتم اختيار أصناف من السلة";
+
+      const totalPrice = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+
+      const message =
+        `مرحباً The Grill House - بورسعيد\n` +
+        `النوع: ${orderType}\n` +
+        `الاسم: ${name}\n` +
+        `رقم الموبايل: ${phone}\n` +
+        `التاريخ: ${date}\n` +
+        `الوقت: ${time}\n` +
+        `عدد الأفراد: ${guests}\n\n` +
+        `الأصناف المختارة:\n${itemsText}\n` +
+        (totalPrice ? `الإجمالي التقديري: ${totalPrice} جنيه\n` : "") +
+        (notes ? `ملاحظات: ${notes}` : "");
+
+      const url = `https://wa.me/${RESTAURANT_PHONE}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+
+    const today = new Date().toISOString().split("T")[0];
+    document.getElementById("bookingDate").value = today;
+
+    renderClassicMenu();
+    renderTabs();
+    renderMenu();
+    renderCart();
+  </script>
+</body>
+</html>
